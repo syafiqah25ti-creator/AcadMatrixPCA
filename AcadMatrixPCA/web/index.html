@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AcadMatrix — Studio Analisis Performa Akademik &amp; PCA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06131c" stroke-width="2.5">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <circle cx="17.5" cy="17.5" r="3.5"></circle>
+            </svg>
+          </div>
+          <div class="brand-name">Acad<span>Matrix</span></div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <button class="nav-item" data-view="dashboard" data-group="Overview" data-title="Dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Dashboard
+          </button>
+          <button class="nav-item" data-view="quickstart" data-group="Overview" data-title="Panduan Cepat">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            Panduan Cepat
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Academic Analytics</div>
+          <button class="nav-item active" data-view="pca" data-group="Academic Analytics" data-title="Proyeksi PCA (R4 -> R2)">
+            <svg viewBox="0 0 24 24"><circle cx="7" cy="15" r="2"/><circle cx="15" cy="9" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 3v18h18"/></svg>
+            PCA Projection Studio
+          </button>
+          <button class="nav-item" data-view="matrix" data-group="Academic Analytics" data-title="Matriks Nilai (X)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            Grade Matrix Explorer
+          </button>
+          <button class="nav-item" data-view="profile" data-group="Academic Analytics" data-title="Profil Vektor R4">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 22 9 18 21 6 21 2 9 12 2"/></svg>
+            Vector Profile (R4)
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Math Laboratory</div>
+          <button class="nav-item" data-view="spl" data-group="Math Laboratory" data-title="SPL &amp; OBE Gauss-Jordan">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+            SPL &amp; OBE / Gauss-Jordan
+          </button>
+          <button class="nav-item" data-view="cov" data-group="Math Laboratory" data-title="Kovarians &amp; Jacobi Eigen">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 4 3 5-8"/></svg>
+            Covariance &amp; Jacobi Eigen
+          </button>
+          <button class="nav-item" data-view="validation" data-group="Math Laboratory" data-title="Validasi &amp; Kasus Uji">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Validation Lab (10 Cases)
+          </button>
+        </div>
+      </div>
+
+      <div class="engine-badge">
+        <div class="eb-left">
+          <div class="eb-icon">M6</div>
+          <div>
+            <div class="eb-title">Manual Engine</div>
+            <div class="eb-sub">6 Core Algorithms</div>
+          </div>
+        </div>
+        <span class="pulse-dot" title="Engine aktif"></span>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          <span id="bcGroup">Academic Analytics</span>
+          <span>&rsaquo;</span>
+          <strong id="bcTitle">Proyeksi PCA (R4 &rarr; R2)</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="status-chip"><span class="pulse-dot"></span> Manual Core aktif</span>
+          <button class="btn btn-sm" id="btnAutoDemo" title="Jalankan demo sinematik otomatis">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Auto Demo
+          </button>
+          <button class="btn btn-ghost" id="btnTheme" title="Ganti tema Gelap/Terang">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="btn" id="btnPresent">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Presentasi
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <!-- VIEW 1: PCA PROJECTION STUDIO (3-PANEL) -->
+        <section class="view active" id="view-pca">
+          <div class="page-head">
+            <h1 class="page-title">PCA Projection Studio</h1>
+            <div class="page-actions">
+              <button class="btn" id="pcaReplay">
+                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Animasi 3D &rarr; 2D
+              </button>
+              <button class="btn" id="pcaReset">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset
+              </button>
+              <button class="btn btn-accent" id="pcaSave">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Simpan PNG
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-3col">
+            <!-- Left Controls (Tabbed Kontrol | Simulasi agar tinggi presisi sejajar!) -->
+            <div class="panel">
+              <div class="seg-group full">
+                <button class="seg-btn active" id="tabCtrl">Kontrol</button>
+                <button class="seg-btn" id="tabSim">Simulasi Live</button>
+              </div>
+
+              <div id="paneCtrl">
+                <div class="upload-box">
+                  <input type="file" id="csvUpload" accept=".csv" hidden />
+                  <button class="btn btn-accent" id="btnUploadCsv" style="width:100%;">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Unggah CSV Nilai
+                  </button>
+                  <p>Format: id_mhs, Tugas, Kuis, UTS, UAS</p>
+                </div>
+                <button class="btn" id="btnResetData" style="width:100%;margin-bottom:12px;">Dataset Contoh (15 Mhs)</button>
+
+                <div class="field">
+                  <label>Skenario SPL Bobot</label>
+                  <select id="pcaSplSelect"></select>
+                </div>
+                <div class="field">
+                  <label>Layer Visualisasi</label>
+                  <select id="pcaModeSelect">
+                    <option value="biplot">Biplot (Titik + Vektor Fitur)</option>
+                    <option value="scatter">Scatter Klaster Saja</option>
+                    <option value="vectors">Fokus Loading Vektor</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Filter Kelompok</label>
+                  <select id="pcaFilter">
+                    <option value="all">Semua Mahasiswa</option>
+                    <option value="high">Performa Tinggi (&ge; 80)</option>
+                    <option value="mid">Menengah (65–79.9)</option>
+                    <option value="low">Perlu Bimbingan (&lt; 65)</option>
+                  </select>
+                </div>
+                <div class="field" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                  <label style="justify-content:flex-start;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="chkLabels" checked /> Tampilkan label ID
+                  </label>
+                  <label style="justify-content:flex-start;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="chkZones" checked /> Tampilkan area klaster
+                  </label>
+                  <label style="justify-content:flex-start;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="chkSim" checked /> Tampilkan titik MHS-SIM
+                  </label>
+                </div>
+              </div>
+
+              <div id="paneSim" style="display:none;">
+                <div style="font-size:0.74rem;color:var(--text-dim);margin-bottom:9px;">
+                  Uji posisi mahasiswa simulasi (<span class="mono" style="color:var(--accent);">MHS-SIM</span>) secara real-time di ruang PCA:
+                </div>
+                <div class="preset-grid">
+                  <button class="btn btn-sm" data-sim-preset="95,92,94,96">Cumlaude</button>
+                  <button class="btn btn-sm" data-sim-preset="92,76,66,68">Kuat Tugas</button>
+                  <button class="btn btn-sm" data-sim-preset="70,78,90,92">Kuat Ujian</button>
+                  <button class="btn btn-sm" data-sim-preset="56,54,48,52">Risiko</button>
+                </div>
+                <div class="field"><label>Tugas <strong id="simL0">84</strong></label><input type="range" id="simS0" min="0" max="100" value="84" /></div>
+                <div class="field"><label>Kuis <strong id="simL1">78</strong></label><input type="range" id="simS1" min="0" max="100" value="78" /></div>
+                <div class="field"><label>UTS <strong id="simL2">82</strong></label><input type="range" id="simS2" min="0" max="100" value="82" /></div>
+                <div class="field"><label>UAS <strong id="simL3">88</strong></label><input type="range" id="simS3" min="0" max="100" value="88" /></div>
+                <div class="note-box mono" id="simReadout" style="margin-top:8px;"></div>
+              </div>
+            </div>
+
+            <!-- Center Interactive Dot-Grid Canvas -->
+            <div class="canvas-panel" id="pcaCanvasPanel">
+              <div class="canvas-bar">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <div class="seg-group">
+                    <button class="seg-btn active" id="btnView3D">Ruang 3D</button>
+                    <button class="seg-btn" id="btnView2D">Bidang PCA 2D</button>
+                  </div>
+                  <button class="btn btn-sm" id="btnOrbit" title="Putar kamera 3D perlahan">Orbit: Aktif</button>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="btn btn-ghost btn-sm" id="btnZoomOut">-</button>
+                  <span class="mono" id="zoomReadout" style="font-size:0.75rem;min-width:40px;text-align:center;">100%</span>
+                  <button class="btn btn-ghost btn-sm" id="btnZoomIn">+</button>
+                  <button class="btn btn-ghost btn-sm" id="btnFullscreen" title="Layar penuh kanvas">
+                    <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="canvas-stage">
+                <canvas id="pcaCanvas"></canvas>
+                <div class="hud-tl mono" id="hudTopLeft">PC1 + PC2</div>
+                <div class="hud-bl">
+                  <span><i class="ldot" style="background:#10b981;"></i>Tinggi</span>
+                  <span><i class="ldot" style="background:#3b82f6;"></i>Menengah</span>
+                  <span><i class="ldot" style="background:#f43f5e;"></i>Bimbingan</span>
+                  <span><i class="ldot" style="background:#22d3ee;"></i>MHS-SIM</span>
+                </div>
+                <div class="hud-br mono" id="hudCam">Yaw -33&deg; &middot; Pitch 25&deg;</div>
+                <div class="tooltip" id="pcaTooltip"></div>
+              </div>
+              <div class="morph-bar">
+                <span>Proyeksi 3D &rarr; Bidang PCA 2D</span>
+                <input type="range" id="pcaMorph" min="0" max="100" step="1" value="0" />
+                <strong id="pcaMorphLbl">0%</strong>
+              </div>
+              <div class="canvas-foot">
+                <span id="pcaDimText" class="mono">15 × 4 &rarr; 15 × 2</span>
+                <span>Seret untuk memutar 3D &middot; Klik titik untuk melihat profil &amp; 3 tetangga terdekat.</span>
+              </div>
+            </div>
+
+            <!-- Right Live Inspector -->
+            <div class="panel inspector-col">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Inspektor PCA
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-dim);">Matriks Proyeksi V2 (4 × 2)</div>
+              <div class="mat-bracket" id="inspV2"></div>
+              <div class="var-bar-wrap">
+                <div class="var-bar" id="inspVarBar"></div>
+                <div class="var-leg" id="inspVarLeg"></div>
+              </div>
+              <div class="kv-list" id="inspPcaKv"></div>
+              <div class="selected-card" id="selectedStudentCard" style="display:none;"></div>
+              <div class="note-box" id="inspPcaNote" style="margin-top:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DASHBOARD -->
+        <section class="view" id="view-dashboard">
+          <div class="page-head">
+            <h1 class="page-title">Dashboard Performa Akademik</h1>
+            <div class="page-actions">
+              <button class="btn btn-accent" data-jump="pca">Buka PCA Studio</button>
+            </div>
+          </div>
+          <div class="grid-4" id="dashKpis" style="margin-bottom:14px;"></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="canvas-panel">
+              <div class="panel-title">Rata-rata per Komponen (1/n · 1ᵀ · X)</div>
+              <div class="canvas-stage" style="height:240px;"><canvas id="barCanvas"></canvas></div>
+            </div>
+            <div class="canvas-panel">
+              <div class="panel-title">Distribusi Huruf Mutu (y = X · w)</div>
+              <div class="canvas-stage" style="height:240px;"><canvas id="donutCanvas"></canvas></div>
+            </div>
+          </div>
+          <div class="studio-2col">
+            <div class="panel">
+              <div class="panel-title">Peringkat &amp; Nilai Akhir Mahasiswa (klik baris untuk inspeksi)</div>
+              <div class="table-scroll" id="dashTable"></div>
+            </div>
+            <div class="panel inspector-col">
+              <div class="panel-title">Spotlight Mahasiswa</div>
+              <div class="canvas-stage" style="height:210px;margin-bottom:10px;"><canvas id="dashMiniRadar"></canvas></div>
+              <div class="kv-list" id="dashSpotlightKv"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PANDUAN CEPAT -->
+        <section class="view" id="view-quickstart">
+          <div class="page-head"><h1 class="page-title">Panduan Cepat &amp; Peta 7 Materi</h1></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="panel">
+              <div class="panel-title">Alur Kerja Aplikasi (Proyek 3 — Sedang–Tinggi)</div>
+              <div class="note-box" style="margin-top:0;">
+                1. <strong>Grade Matrix Explorer:</strong> edit langsung nilai mahasiswa atau unggah CSV anonim (MHS-01 dst.).<br/><br/>
+                2. <strong>SPL &amp; OBE / Gauss-Jordan:</strong> uji 4 skenario penentuan bobot A·w = b beserta kasus batas singular (det = 0) dan bobot negatif.<br/><br/>
+                3. <strong>Vector Profile (R4):</strong> analisis kombinasi linier, proyeksi ortogonal ke vektor referensi, dan cosine similarity.<br/><br/>
+                4. <strong>Covariance &amp; Jacobi Eigen:</strong> inspeksi matriks kovarians 4×4, determinan sub-matriks 2×2, serta hasil Algoritma Jacobi manual + verifikasi S·v = λ·v.<br/><br/>
+                5. <strong>PCA Projection Studio:</strong> petakan seluruh mahasiswa dari R4 ke R2 dalam kanvas Biplot interaktif.
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">6 Algoritma Inti Ditulis Manual (Tanpa Solver Library)</div>
+              <div class="table-scroll" style="max-height:none;">
+                <table>
+                  <thead><tr><th>No</th><th>Fungsi</th><th>Metode Matematis</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>matmul()</td><td>Perkalian matriks C_ij = Sum A_ik · B_kj</td></tr>
+                    <tr><td>2</td><td>det()</td><td>Ekspansi kofaktor rekursif (2×2, 3×3, 4×4)</td></tr>
+                    <tr><td>3</td><td>gaussJordan()</td><td>OBE partial pivoting hingga RREF</td></tr>
+                    <tr><td>4</td><td>solveLinearSystem()</td><td>SPL A·w = b + uji w_i >= 0 &amp; Sum w_i = 1</td></tr>
+                    <tr><td>5</td><td>covarianceMatrix()</td><td>Mean-centering X_c &amp; S = (1/(n-1)) X_cᵀ X_c</td></tr>
+                    <tr><td>6</td><td>jacobiEigenSymmetric()</td><td>Rotasi Jacobi 4×4 + verifikasi S·v ≈ λ·v</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: GRADE MATRIX EXPLORER -->
+        <section class="view" id="view-matrix">
+          <div class="page-head">
+            <h1 class="page-title">Grade Matrix Explorer (X &amp; Xᵀ)</h1>
+            <div class="page-actions">
+              <button class="btn" id="btnAddStudent">+ Tambah Mahasiswa</button>
+              <button class="btn" id="btnRestoreMatrix">Reset 15 Mhs</button>
+            </div>
+          </div>
+          <div class="studio-2col">
+            <div class="panel">
+              <div class="panel-title">Editor Matriks Nilai X (ubah angka langsung, PCA &amp; statistik otomatis update)</div>
+              <div class="table-scroll" id="editableMatrix"></div>
+              <div class="panel-title" style="margin-top:16px;">Transpose Matriks Xᵀ (4 × n)</div>
+              <div class="table-scroll" style="max-height:210px;" id="transposeTable"></div>
+            </div>
+            <div class="panel inspector-col">
+              <div class="panel-title">Inspektor Dasar Matriks</div>
+              <div class="kv-list" id="inspMatrixKv"></div>
+              <div class="note-box">
+                Rata-rata tiap mahasiswa dihitung melalui perkalian matriks dengan vektor kolom satuan
+                <span class="mono">(1/4)·X·1_4</span>, sedangkan rata-rata per komponen melalui
+                <span class="mono">(1/n)·1_nᵀ·X</span>.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: VECTOR PROFILE R4 (3-PANEL) -->
+        <section class="view" id="view-profile">
+          <div class="page-head">
+            <h1 class="page-title">Vector Profile Studio (R4)</h1>
+            <div class="page-actions">
+              <button class="btn btn-accent" id="radarSave">Simpan PNG</button>
+            </div>
+          </div>
+          <div class="studio-3col">
+            <div class="panel">
+              <div class="field">
+                <label>Mode Ruang Vektor</label>
+                <select id="vecMode">
+                  <option value="comb">Kombinasi Linier (c1·u + c2·v)</option>
+                  <option value="proj">Proyeksi Ortogonal ke Referensi</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Mahasiswa Utama (u)</label>
+                <select id="vecA"></select>
+              </div>
+              <div class="field" id="grpVecB">
+                <label>Mahasiswa Pembanding (v)</label>
+                <select id="vecB"></select>
+              </div>
+              <div class="field" id="grpSliderC1">
+                <label>Skalar c1 (c2 = 1 - c1) <strong id="c1Lbl">0.5</strong></label>
+                <input type="range" id="vecC1" min="0" max="1" step="0.1" value="0.5" />
+              </div>
+              <div class="field" id="grpRef" style="display:none;">
+                <label>Vektor Referensi r ∈ R4</label>
+                <select id="vecRef">
+                  <option value="ideal">Ideal Seimbang [100, 100, 100, 100]</option>
+                  <option value="exam">Fokus Ujian [60, 70, 100, 100]</option>
+                  <option value="task">Fokus Tugas [100, 90, 65, 65]</option>
+                </select>
+              </div>
+            </div>
+            <div class="canvas-panel">
+              <div class="canvas-bar">
+                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);" id="radarSubhead">Radar Profil 4-Dimensi</span>
+              </div>
+              <div class="canvas-stage"><canvas id="radarCanvas"></canvas></div>
+            </div>
+            <div class="panel inspector-col">
+              <div class="panel-title">Inspektor Vektor R4</div>
+              <div class="kv-list" id="inspVecKv"></div>
+              <div class="note-box" id="inspVecNote"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SPL & OBE / GAUSS-JORDAN -->
+        <section class="view" id="view-spl">
+          <div class="page-head">
+            <h1 class="page-title">SPL Pembobotan &amp; OBE Gauss-Jordan</h1>
+            <div class="page-actions" id="splPresetBtns"></div>
+          </div>
+          <div class="studio-2col">
+            <div class="panel">
+              <div class="panel-title">Pemutar Langkah OBE Gauss-Jordan pada [A | b] hingga RREF</div>
+              <div class="stepper-bar">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="btn btn-sm" id="splFirst">|&lt;</button>
+                  <button class="btn btn-sm" id="splPrev">&lt; Prev</button>
+                  <button class="btn btn-sm btn-accent" id="splPlay">Putar OBE</button>
+                  <button class="btn btn-sm" id="splNext">Next &gt;</button>
+                  <button class="btn btn-sm" id="splLast">&gt;|</button>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <span class="mono" id="splStepCounter" style="font-size:0.78rem;color:var(--accent);">Langkah 0 / 0</span>
+                  <button class="btn btn-ghost btn-sm" id="splToggleAll">Lihat Semua</button>
+                </div>
+              </div>
+              <div class="stepper-progress"><div class="stepper-fill" id="splProgressFill" style="width:0%;"></div></div>
+              <div id="splFocusBox"></div>
+              <div id="splStepsBox" style="display:none;"></div>
+            </div>
+            <div class="panel inspector-col">
+              <div class="panel-title">Inspektor SPL &amp; Determinan 4×4</div>
+              <div style="font-size:0.74rem;color:var(--text-dim);">Matriks Koefisien A (4 × 4)</div>
+              <div class="mat-bracket" id="inspSplA"></div>
+              <div class="kv-list" id="inspSplKv"></div>
+              <div class="note-box" id="inspSplNote"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: COVARIANCE & JACOBI EIGEN -->
+        <section class="view" id="view-cov">
+          <div class="page-head"><h1 class="page-title">Covariance Matrix &amp; Jacobi Eigen (4×4)</h1></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="panel">
+              <div class="panel-title">Matriks Kovarians Sampel S (klik sel untuk uji sub-matriks 2×2)</div>
+              <div class="hm-grid" id="covHeatmap"></div>
+              <div class="panel-title" style="margin-top:16px;">Determinan Sub-Matriks Kovarians 2×2</div>
+              <div class="grid-2" style="margin-bottom:8px;">
+                <select id="covC1"></select>
+                <select id="covC2"></select>
+              </div>
+              <div class="note-box mono" id="covDetBox"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">Scree Plot &amp; Konvergensi Rotasi Jacobi</div>
+              <div class="grid-2" style="margin-bottom:12px;">
+                <div class="canvas-stage" style="height:195px;"><canvas id="screeCanvas"></canvas></div>
+                <div class="canvas-stage" style="height:195px;"><canvas id="convCanvas"></canvas></div>
+              </div>
+              <div class="panel-title">Verifikasi Numerik Jacobi Eigen (S·v ≈ λ·v)</div>
+              <div class="table-scroll" style="max-height:200px;" id="jacobiTable"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Matriks Eigenvector V (Kolom = Arah Principal Components v1..v4)</div>
+            <div class="table-scroll" id="eigVecTable"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: VALIDATION LAB -->
+        <section class="view" id="view-validation">
+          <div class="page-head">
+            <h1 class="page-title">Validation Lab — 10 Kasus Uji &amp; Peta 7 Materi</h1>
+            <div class="page-actions">
+              <span class="pill pill-ok" id="valBadge">10 / 10 PASS</span>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:14px;">
+            <div class="panel-title">Pengujian 10 Kasus Uji Manual (Normal &amp; Kasus Batas det = 0)</div>
+            <div class="table-scroll" id="valCasesTable"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Peta Kejujuran Matematis — 7 Pokok Bahasan Aljabar Matriks</div>
+            <div class="table-scroll" style="max-height:none;">
+              <table>
+                <thead><tr><th>Materi Kuliah</th><th>Peran</th><th>Implementasi Aktual di AcadMatrix</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Dasar Matriks</td><td><span class="pill pill-blue">Core Engine</span></td><td>Matriks nilai X (15×4), rata-rata via (1/4)X·1 &amp; (1/n)1ᵀX, transpose Xᵀ</td></tr>
+                  <tr><td>2. Determinan</td><td><span class="pill pill-blue">Core / Analisis</span></td><td>det(A) 4×4 kofaktor untuk nonsingularitas SPL &amp; det sub-matriks kovarians 2×2</td></tr>
+                  <tr><td>3. OBE</td><td><span class="pill pill-blue">Core Engine</span></td><td>Eliminasi Gauss-Jordan manual dengan partial pivoting pada [A|b] sampai RREF</td></tr>
+                  <tr><td>4. SPL</td><td><span class="pill pill-blue">Core Engine</span></td><td>Penentuan bobot w dari A·w=b, 3 jenis solusi, uji w_i >= 0 &amp; Sum w_i = 1</td></tr>
+                  <tr><td>5. Ruang Vektor</td><td><span class="pill pill-warn">Modul Eksplorasi</span></td><td>Profil mahasiswa di R4, kombinasi linier, proyeksi ortogonal, cosine similarity</td></tr>
+                  <tr><td>6. Nilai &amp; Vektor Eigen</td><td><span class="pill pill-blue">Core Engine (PCA)</span></td><td>Matriks kovarians S 4×4, Algoritma Jacobi manual, verifikasi S·v ≈ λ·v</td></tr>
+                  <tr><td>7. Transformasi Linier</td><td><span class="pill pill-blue">Core Engine</span></td><td>Pembobotan y = X·w (R4 -> R1) &amp; proyeksi PCA Z = X_c·V2 (R4 -> R2)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="math_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

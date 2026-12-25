@@ -1,0 +1,11 @@
+id,nama,s11,s12,s21,s22,det_manual,rank_manual,lam1_manual,lam2_manual,kategori
+TC-01,Kovarians simetris normal,10,4,4,10,84,2,14,6,Normal (validasi manual)
+TC-02,Kovarians diagonal (tak berkorelasi),25,0,0,9,225,2,25,9,Normal (diagonal)
+TC-03,Kovarians korelasi negatif,13,-5,-5,13,144,2,18,8,Normal (korelasi negatif)
+TC-04,Kovarians isotropik (λ kembar),16,0,0,16,256,2,16,16,Batas (eigen kembar)
+TC-05,Kovarians singular (korelasi sempurna +1),9,9,9,9,0,1,18,0,Batas (singular det=0)
+TC-06,Kovarians singular (korelasi sempurna -1),4,-4,-4,4,0,1,8,0,Batas (singular det=0)
+TC-07,Kovarians komponen 2 konstan (var=0),12,0,0,0,0,1,12,0,Batas (singular det=0)
+TC-08,Matriks nol (semua mahasiswa identik),0,0,0,0,0,0,0,0,Batas (rank 0)
+TC-09,Kovarians asimetris variansi tinggi,20,6,6,5,64,2,22.104686,2.895314,Normal (non-bulat)
+TC-10,Identitas terstandarisasi,1,0,0,1,1,2,1,1,Normal (identitas)
